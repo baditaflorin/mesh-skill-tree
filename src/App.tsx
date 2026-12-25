@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { SkillTree } from "./features/skill/SkillTree";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -8,10 +8,6 @@ const STORAGE = {
   room: `${appConfig.storagePrefix}:room`,
   peerId: `${appConfig.storagePrefix}:peerId`,
 };
-
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 
 function ensurePeerId(): string {
   const existing = localStorage.getItem(STORAGE.peerId);
@@ -22,7 +18,7 @@ function ensurePeerId(): string {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [peerId] = useState(() => ensurePeerId());
 
   useEffect(() => {
